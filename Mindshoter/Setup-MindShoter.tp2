@@ -1,9 +1,13 @@
 BACKUP ~Mindshoter/backup~                                       
 AUTHOR ~11210985@qq.com~   
 
-LANGUAGE ~¼òÌåÖÐÎÄ~ ~chs~ ~MindShoter\chs\setup.tra~                             
+LANGUAGE ~ç®€ä½“ä¸­æ–‡~ ~chs~ ~MindShoter\chs\setup.tra~                             
 
 BEGIN @1
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ THEN BEGIN
+INCLUDE ~MindShoter/lib/fl#add_kit_ee.tpa~
+END
 
 ADD_KIT ~Mindshoter~ 
 ~Mindshoter             1 1 1 1 1 0 0 0~
@@ -22,6 +26,10 @@ ADD_KIT ~Mindshoter~
  SAY @1
  SAY @1
  SAY @2
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ THEN BEGIN
+ LAF fl#add_kit_ee STR_VAR kit_name =Mindshoter END
+END
 
 COPY ~MindShoter/items/Xbowt01.itm~      ~override/xbowt01.itm~
 SAY NAME2 @3
@@ -176,4 +184,4 @@ COPY ~MindShoter/bam~ ~override~
 
 COPY ~MindShoter/eff~ ~override~
 
-AT_INTERACTIVE_EXIT ~VIEW Mindshoter\chs\readme.txt~
+AT_INTERACTIVE_EXIT ~VIEW Mindshoter\readme.txt~
